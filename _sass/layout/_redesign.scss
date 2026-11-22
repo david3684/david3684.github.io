@@ -2,9 +2,9 @@
    REDESIGN
    Loaded last so it overrides the academicpages defaults.
 
-   One centered column. Every list section (news, publications, education)
-   sits on the same two-column grid: a narrow margin column for metadata
-   and a main column for content.
+   One centered column. Every list entry (news, publications, education)
+   puts its content on the left and its metadata (date, venue, period)
+   flush right on the same line.
 
    Typeface roles
      serif  - entry titles (paper titles, degrees) and the name
@@ -18,8 +18,7 @@ $rd-serif: "Lora", Charter, Georgia, "Times New Roman", serif;
 $rd-sans: "Inter", $sans-serif;
 $rd-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 $rd-width: 780px;
-$rd-gutter: 7.6rem;      // margin column width
-$rd-gutter-gap: 1.4rem;  // space between margin column and content
+$rd-gutter-gap: 1.5rem;  // minimum space between content and right-hand metadata
 $rd-narrow: 600px;       // below this the margin column stacks above content
 
 :root {
@@ -105,15 +104,23 @@ body {
   padding: 0 !important;
 }
 
-/* a row on the shared grid: metadata in the margin, content beside it */
+/* a list row: content on the left, its metadata (the first child) flush right */
 @mixin rd-row {
   display: grid;
-  grid-template-columns: $rd-gutter minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
   column-gap: $rd-gutter-gap;
   align-items: baseline;
 
-  @media (max-width: $rd-narrow) {
-    display: block;
+  > :first-child {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  > :nth-child(2) {
+    grid-column: 1;
+    grid-row: 1;
   }
 }
 
@@ -438,9 +445,42 @@ body {
   }
 }
 
+/* title on the left, venue on the right of the same row */
+.pub-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: $rd-gutter-gap;
+}
+
+/* on phones the venue drops under the authors */
+@media (max-width: $rd-narrow) {
+  .pub-content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pub-head {
+    display: contents;
+  }
+
+  .pub-authors { order: 1; }
+  .pub-note { order: 2; }
+  .pub-meta { order: 3; }
+  .pub-links { order: 4; }
+  .pub-abstract { order: 5; }
+}
+
 .pub-meta {
   @include rd-meta;
-  margin: 0.1rem 0 0.3rem;
+  flex-shrink: 0;
+  margin: 0;
+  text-align: right;
+
+  @media (max-width: $rd-narrow) {
+    margin: 0.1rem 0 0.3rem;
+    text-align: left;
+  }
 
   .pub-meta-line {
     display: inline;
@@ -470,6 +510,12 @@ body {
   line-height: 1.5;
   margin-bottom: 0.25rem;
   color: var(--rd-author);
+  /* wrap before reaching the column under the right-hand venue */
+  padding-right: 7rem;
+
+  @media (max-width: $rd-narrow) {
+    padding-right: 0;
+  }
 
   /* my own name is wrapped in <u> in the front matter: bold and underlined */
   u {
