@@ -2,12 +2,15 @@
 layout: single
 title: "One-Step Generation via Riemannian Wasserstein Gradient Flows"
 collection: publications
-date: 2026-10-03 22:21:59 +00:00
+date: 2026-12-16 22:00:00 +00:00
 categories: research
 author: "Chanhyuk Lee"
 authors: "David Li, <u>Chanhyuk Lee</u>, Jaehoon Yoo, Nikita Gushchin, Floor Eijkelboom, Eric Moulines, Maxim Panov, Alexander Korotin, Seunghoon Hong, Jinwoo Kim"
-venue_full: "Conference on Neural Information Processing Systems"
-venue_abbr: "NeurIPS"
+venue_full: "International Conference on Learning Representations"
+venue_abbr: "ICLR"
+venue_year: "2027"
+workshop_venue_abbr: "NeurIPS"
+workshop_venue_year: "2026"
 workshop: "DiffuLM Workshop"
 arxiv: https://arxiv.org/abs/2610.04454
 arxiv_id: "2610.04454"

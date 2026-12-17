@@ -50,6 +50,8 @@ I am broadly interested in generative modeling, including diffusion and flow-bas
 
 {% assign all_publications = site.publications | sort: 'date' | reverse %}
 {% assign selected_publications = all_publications | where: "selected", true %}
+{% assign pinned_publications = selected_publications | where: "pinned", true %}
+{% assign selected_publications = pinned_publications | concat: selected_publications | uniq %}
 
 <h2 class="section-with-link">Selected Publications <a class="section-link" href="/publications/">All publications &rarr;</a></h2>
 

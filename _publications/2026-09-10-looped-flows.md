@@ -2,12 +2,14 @@
 layout: single
 title: "Thinking with Looped Flows"
 collection: publications
-date: 2026-09-25 23:59:59 +00:00
+date: 2026-12-16 21:00:00 +00:00
 categories: research
 selected: true
 author: "Chanhyuk Lee"
 authors: "Ayhan Suleymanzade, <u>Chanhyuk Lee</u>, Floor Eijkelboom, Nicholas M. Boffi, İsmail İlkan Ceylan†, Jinwoo Kim†"
-venue: "Preprint"
+venue_full: "International Conference on Learning Representations"
+venue_abbr: "ICLR"
+venue_year: "2027"
 arxiv: https://arxiv.org/abs/2609.11801
 arxiv_id: "2609.11801"
 code:

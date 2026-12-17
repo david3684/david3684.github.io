@@ -14,7 +14,8 @@ permalink: /publications/
 {% assign prev_year = "" %}
 
 {% for pub in all_papers %}
-  {% assign pub_year = pub.date | date: "%Y" %}
+  {% assign date_year = pub.date | date: "%Y" %}
+  {% assign pub_year = pub.venue_year | default: date_year %}
   {% if pub_year != prev_year %}
     {% if prev_year != "" %}</div>{% endif %}
 <h2 class="pub-year-header">{{ pub_year }}</h2>

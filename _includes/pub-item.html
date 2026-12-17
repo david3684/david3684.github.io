@@ -2,6 +2,7 @@
   One publication entry. Usage: {% include pub-item.html pub=pub %}
 {% endcomment %}
 {% assign pub = include.pub %}
+{% assign pub_date_year = pub.date | date: "%Y" %}
 <div class="publication-item"{% if pub.arxiv_id %} data-arxiv-id="{{ pub.arxiv_id }}"{% endif %}>
   <div class="pub-content">
     <div class="pub-head">
@@ -11,7 +12,7 @@
       <div class="pub-meta">
         {% if pub.venue_full or pub.venue_abbr %}
         {% comment %} a workshop-only paper names the workshop right after the venue; a second venue goes on its own line {% endcomment %}
-        <span class="pub-meta-line pub-meta-line--venue">{{ pub.venue_abbr | default: pub.venue_full }} {{ pub.date | date: "%Y" }}{% if pub.workshop and pub.workshop_venue_abbr == nil %} {{ pub.workshop | remove: " Workshop" }}{% endif %}</span>
+        <span class="pub-meta-line pub-meta-line--venue">{{ pub.venue_abbr | default: pub.venue_full }} {{ pub.venue_year | default: pub_date_year }}{% if pub.workshop and pub.workshop_venue_abbr == nil %} {{ pub.workshop | remove: " Workshop" }}{% endif %}</span>
         {% if pub.workshop_venue_abbr %}<br><span class="pub-meta-line pub-meta-line--venue">{{ pub.workshop_venue_abbr }} {{ pub.workshop_venue_year }} {{ pub.workshop | remove: " Workshop" }}</span>{% endif %}
         {% if pub.award %}<span class="pub-award-label">{{ pub.award }}</span>{% endif %}
         {% elsif pub.venue %}
