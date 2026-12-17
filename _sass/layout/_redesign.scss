@@ -2,9 +2,8 @@
    REDESIGN
    Loaded last so it overrides the academicpages defaults.
 
-   One centered column. Every list entry (news, publications, education)
-   puts its content on the left and its metadata (date, venue, period)
-   flush right on the same line.
+   One centered column. News and education entries put their date flush
+   right on the same line. A paper's venue sits under its authors.
 
    Typeface roles
      serif  - entry titles (paper titles, degrees) and the name
@@ -445,42 +444,10 @@ body {
   }
 }
 
-/* title on the left, venue on the right of the same row */
-.pub-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  column-gap: $rd-gutter-gap;
-}
-
-/* on phones the venue drops under the authors */
-@media (max-width: $rd-narrow) {
-  .pub-content {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .pub-head {
-    display: contents;
-  }
-
-  .pub-authors { order: 1; }
-  .pub-note { order: 2; }
-  .pub-meta { order: 3; }
-  .pub-links { order: 4; }
-  .pub-abstract { order: 5; }
-}
-
+/* venue, under the authors */
 .pub-meta {
   @include rd-meta;
-  flex-shrink: 0;
-  margin: 0;
-  text-align: right;
-
-  @media (max-width: $rd-narrow) {
-    margin: 0.1rem 0 0.3rem;
-    text-align: left;
-  }
+  margin: 0.1rem 0 0.3rem;
 
   .pub-meta-line {
     display: inline;
@@ -510,12 +477,6 @@ body {
   line-height: 1.5;
   margin-bottom: 0.25rem;
   color: var(--rd-author);
-  /* wrap before reaching the column under the right-hand venue */
-  padding-right: 7rem;
-
-  @media (max-width: $rd-narrow) {
-    padding-right: 0;
-  }
 
   /* my own name is wrapped in <u> in the front matter: bold and underlined */
   u {
