@@ -3,7 +3,9 @@
 {% endcomment %}
 {% assign pub = include.pub %}
 {% assign pub_date_year = pub.date | date: "%Y" %}
-<div class="publication-item"{% if pub.arxiv_id %} data-arxiv-id="{{ pub.arxiv_id }}"{% endif %}>
+<div class="publication-item{% if site.pub_thumbnails %} publication-item--thumb{% endif %}"{% if pub.arxiv_id %} data-arxiv-id="{{ pub.arxiv_id }}"{% endif %}>
+  {% comment %} fixed-size thumbnail, shown only when pub_thumbnails is true in _config.yml {% endcomment %}
+  {% if site.pub_thumbnails %}<div class="pub-thumb">{% if pub.thumbnail %}<img src="{{ pub.thumbnail | relative_url }}" alt="" loading="lazy">{% endif %}</div>{% endif %}
   <div class="pub-content">
     <div class="pub-title">{{ pub.title }}</div>
 

@@ -6,6 +6,7 @@ date: 2026-11-08 12:00:00 +00:00
 categories: research
 author: "Chanhyuk Lee"
 authors: "Sophia Tang, <u>Chanhyuk Lee</u>, Floor Eijkelboom, Jinwoo Kim"
+thumbnail: /images/pubs/cdflm-survey.png
 venue: "Preprint"
 arxiv: 
 arxiv_id: 

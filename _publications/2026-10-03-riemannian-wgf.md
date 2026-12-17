@@ -6,6 +6,7 @@ date: 2026-12-16 22:00:00 +00:00
 categories: research
 author: "Chanhyuk Lee"
 authors: "David Li, <u>Chanhyuk Lee</u>, Jaehoon Yoo, Nikita Gushchin, Floor Eijkelboom, Eric Moulines, Maxim Panov, Alexander Korotin, Seunghoon Hong, Jinwoo Kim"
+thumbnail: /images/pubs/riemannian-wgf.png
 venue_full: "International Conference on Learning Representations"
 venue_abbr: "ICLR"
 venue_year: "2027"

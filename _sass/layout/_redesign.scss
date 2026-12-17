@@ -431,6 +431,18 @@ body {
 .publication-item {
   /* one full-width block: title, authors, venue, links */
   display: block;
+
+  /* with pub_thumbnails on: thumbnail on the left */
+  &--thumb {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    column-gap: 1.25rem;
+    align-items: start;
+
+    @media (max-width: $rd-narrow) {
+      display: block;
+    }
+  }
   margin: 0;
   padding: 1.25rem 0;
 
@@ -441,6 +453,30 @@ body {
 
   &:first-child {
     padding-top: 0;
+  }
+}
+
+/* paper thumbnail: always the same box, the figure is fitted inside it */
+.pub-thumb {
+  width: 9.5rem;
+  height: 6rem;
+  margin-top: 0.2rem;
+  padding: 0.3rem;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid var(--global-border-color);
+  border-radius: 4px;
+  overflow: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  @media (max-width: $rd-narrow) {
+    margin: 0 0 0.6rem;
   }
 }
 

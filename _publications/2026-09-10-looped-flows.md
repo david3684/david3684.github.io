@@ -7,6 +7,7 @@ categories: research
 selected: true
 author: "Chanhyuk Lee"
 authors: "Ayhan Suleymanzade, <u>Chanhyuk Lee</u>, Floor Eijkelboom, Nicholas M. Boffi, İsmail İlkan Ceylan†, Jinwoo Kim†"
+thumbnail: /images/pubs/looped-flows.png
 venue_full: "International Conference on Learning Representations"
 venue_abbr: "ICLR"
 venue_year: "2027"
